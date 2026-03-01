@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Achievement Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Cross-Platform Achievement Tracker</h1>
+        <p>Track your progress across Steam, PlayStation, and Epic Games in one place.</p>
+      </header>
+
+      <section class="card">
+        <h2>Add Achievement</h2>
+        <form id="achievement-form">
+          <div class="grid">
+            <label>
+              Platform
+              <select id="platform" required>
+                <option value="Steam">Steam</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Epic">Epic</option>
+              </select>
+            </label>
+
+            <label>
+              Game Title
+              <input id="game" type="text" placeholder="e.g. Hades" required />
+            </label>
+
+            <label>
+              Achievement Name
+              <input id="title" type="text" placeholder="e.g. Beat the final boss" required />
+            </label>
+
+            <label>
+              Date Unlocked
+              <input id="date" type="date" required />
+            </label>
+          </div>
+
+          <label>
+            Notes (optional)
+            <textarea id="notes" rows="3" placeholder="Anything you want to remember"></textarea>
+          </label>
+
+          <button type="submit">Save Achievement</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>Your Achievements</h2>
+          <label>
+            Filter by platform
+            <select id="filter-platform">
+              <option value="All">All</option>
+              <option value="Steam">Steam</option>
+              <option value="PlayStation">PlayStation</option>
+              <option value="Epic">Epic</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="stats" class="stats"></div>
+        <ul id="achievement-list" class="list"></ul>
+      </section>
+    </main>
+
+    <template id="achievement-item-template">
+      <li class="achievement-item">
+        <div>
+          <p class="title"></p>
+          <p class="meta"></p>
+          <p class="notes"></p>
+        </div>
+        <button class="delete">Delete</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
